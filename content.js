@@ -110,7 +110,10 @@ Exemple : (x + 3)² a son sommet en x = −3.</div>`,
         rep: x => (x - h) ** 2 + k, corr: `g(x) = <b>(x ${sgn(-h)})² ${sgn(k)}</b>` }; },
     () => { const x = R(-3, 3), y = x * x, k = RNZ(-4, 4);
       return { niv: "A", q: `Le point (${x} ; ${y}) est sur f(x) = x². Quelle est l'abscisse du point correspondant sur g(x) = (x ${sgn(k)})² ?`,
-        type: "num", rep: [x - k], corr: `(x − k ; y) → abscisse ${x} − (${k}) = <b>${x - k}</b>` }; }
+        type: "num", rep: [x - k], corr: `(x − k ; y) → abscisse ${x} − (${k}) = <b>${x - k}</b>` }; },
+    () => { const h = RNZ(-3, 3), k = RNZ(-3, 3);
+      return { niv: "A", q: "Voici une parabole x² déplacée. Écris son équation g(x).", type: "expr", graphe: { f: x => (x - h) ** 2 + k, vue: [-6, 6, -5, 8] },
+        rep: x => (x - h) ** 2 + k, corr: `Sommet en (${h} ; ${k}) → g(x) = <b>(x ${sgn(-h)})² ${sgn(k)}</b>` }; },
   ]
 },
 
@@ -298,7 +301,15 @@ La courbe s'approche des axes sans les toucher : ce sont des <b>asymptotes</b>.<
     () => { const t = R(0, 3), f = ["x⁴", "x³", "1/x²", "√x"], s = ["+ 0 +", "− 0 +", "+ ∄ +", "∄ 0 +"];
       return { niv: "C", q: `Tableau de signes de f(x) = ${f[t]} (autour de 0) ?`, type: "choix", options: s, rep: t, corr: `<b>${s[t]}</b>` }; },
     () => { const a = R(1, 4), b = a * a * 4;
-      return { niv: "A", q: `Résous 4x² − ${b} = 0 (sépare par « ; »)`, type: "liste", rep: [-a, a], corr: `x² = ${a * a} → x = <b>−${a} ; ${a}</b>` }; }
+      return { niv: "A", q: `Résous 4x² − ${b} = 0 (sépare par « ; »)`, type: "liste", rep: [-a, a], corr: `x² = ${a * a} → x = <b>−${a} ; ${a}</b>` }; },
+    () => { const L = [["x²", x => x * x], ["x³", x => x ** 3], ["1/x", x => 1 / x], ["1/x²", x => 1 / (x * x)], ["√x", x => (x >= 0 ? Math.sqrt(x) : NaN)], ["∛x", x => Math.cbrt(x)]],
+        t = R(0, 5);
+      return { niv: "C", q: "Quelle fonction de référence correspond à ce graphique ?", type: "choix", graphe: { f: L[t][1], vue: [-3, 3, -3, 3] },
+        options: L.map(l => l[0]), rep: t, corr: `C'est <b>${L[t][0]}</b>.` }; },
+    () => { const a = [-2, -1, 2][R(0, 2)], n = R(2, 3);
+      return { niv: "C", q: `Ce graphique est de la forme a·x^n. Le coefficient a est-il positif ou négatif ? (n = ${n})`, type: "choix",
+        graphe: { f: x => a * x ** n, vue: [-3, 3, -6, 6] }, options: ["positif", "négatif"], rep: a > 0 ? 0 : 1,
+        corr: n === 2 ? `Concavité vers le ${a > 0 ? "haut" : "bas"} → a <b>${a > 0 ? "positif" : "négatif"}</b>.` : `Courbe ${a > 0 ? "croissante" : "décroissante"} → a <b>${a > 0 ? "positif" : "négatif"}</b>.` }; },
   ]
 },
 
@@ -340,7 +351,17 @@ on calcule V(x) pour x = 0 ; 0,5 ; 1 ; … et on garde la plus grande valeur.</p
         corr: `P(L) = 2L + 2·${A}/L. Le minimum est atteint pour un carré : L = √${A} = <b>${s} m</b>.` }; },
     () => { const U = [1.5, 3, 4.5, 6, 9, 12][R(0, 5)];
       return { niv: "T", q: `Pile : P = U²/R avec R = 1 Ω. Calcule P (W) pour U = ${String(U).replace(".", ",")} V.`, type: "num",
-        rep: [U * U], corr: `P = ${String(U).replace(".", ",")}² / 1 = <b>${String(U * U).replace(".", ",")} W</b>` }; }
+        rep: [U * U], corr: `P = ${String(U).replace(".", ",")}² / 1 = <b>${String(U * U).replace(".", ",")} W</b>` }; },
+    () => { const L = R(3, 8) * 6;
+      return { niv: "T", q: `💻 Défi code (JavaScript) : écris une boucle qui teste x de 0 à ${L / 2} par pas de 0,5 et renvoie (return) le x qui donne le plus grand volume V(x) = x·(${L} − 2x)².`,
+        type: "code", modele: `let meilleurX = 0, meilleurV = 0;\nfor (let x = 0; x <= ${L / 2}; x += 0.5) {\n  const V = /* à compléter */;\n  // garder le meilleur\n}\nreturn meilleurX;`,
+        test: f => Math.abs(f() - L / 6) < 0.01,
+        corr: `<pre>let meilleurX = 0, meilleurV = 0;\nfor (let x = 0; x <= ${L / 2}; x += 0.5) {\n  const V = x * (${L} - 2*x) ** 2;\n  if (V > meilleurV) { meilleurV = V; meilleurX = x; }\n}\nreturn meilleurX;  // → ${L / 6}</pre>` }; },
+    () => { const n = R(2, 5);
+      return { niv: "A", q: `💻 Défi code : complète pour renvoyer un tableau de valeurs de x^${n} pour x = −3, −2, …, 3 (7 nombres).`,
+        type: "code", modele: "const t = [];\nfor (let x = -3; x <= 3; x++) {\n  t.push(/* à compléter */);\n}\nreturn t;",
+        test: f => { const t = f(); return Array.isArray(t) && t.length === 7 && t.every((v, i) => v === (i - 3) ** n); },
+        corr: `<pre>t.push(x ** ${n});</pre>Résultat : ${[-3, -2, -1, 0, 1, 2, 3].map(x => x ** n).join(" ; ")}` }; },
   ]
 }
       ]

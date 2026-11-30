@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>UAA 1 – Théorie · Formation Math</title>
+<link rel="stylesheet" href="style.css">
+<style>body{background:#fff}main{max-width:820px}.vig{page-break-before:always}.vig:first-of-type{page-break-before:auto}
+h2{color:var(--marine);border-bottom:3px solid var(--jaune);padding-bottom:.3rem}</style></head>
+<body>
+<header><h1>Formation <span>Math</span> · UAA 1 – Théorie</h1><div class="fil"></div>
+<button class="btn jaune" onclick="print()">📄 Enregistrer en PDF</button></header>
+<main id="m"></main>
+<script src="content.js"></script>
+<script>
+const ch = PARCOURS.annees[0].chapitres[0];
+document.getElementById("m").innerHTML = `<h1>${ch.titre}</h1><p>${ch.sousTitre} · ${PARCOURS.annees[0].sousTitre}</p>
+<div class="encadre"><b>Compétences :</b> traiter un problème avec un tableau, un graphique ou une formule ; identifier et exploiter un modèle de croissance dans une situation concrète.</div>`
+ + ch.vignettes.map(v => `<section class="vig"><h2>${v.titre} <small style="font-weight:400;color:#6b7280">· ${v.semaine}</small></h2>${v.theorie}</section>`).join("");
+</script>
+</body></html>
