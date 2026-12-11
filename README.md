@@ -2,6 +2,9 @@
 
 Parcours d'apprentissage interactif en mathématiques. Site statique : ouvrir `index.html` (ou déployer sur Vercel).
 
+`index.html` est autonome (un seul fichier, hors ligne) : parcours gamifié avec XP, rangs, série, défi du jour, boss, coffre, badges, profil, sons, mode clair/sombre et mode vacances.
+Les pages à imprimer `theorie.html` et `correctif.html` utilisent `content.js` et `style.css` : si on modifie le contenu dans `index.html`, reporter le changement dans `content.js`.
+
 ## Structure
 **5e Info** (5e secondaire technique, option informatique) → **UAA 1 : Modèles de croissance** (± 8 semaines) → 8 vignettes :
 
@@ -21,5 +24,5 @@ Chaque vignette contient : 📘 Théorie · 🔬 Manipuler (graphique avec curse
 - Progression enregistrée dans le navigateur de l'élève (pas de compte).
 
 ## Ajouter du contenu
-Tout le contenu est dans `content.js`. Pour un nouveau chapitre, ajouter un objet dans `chapitres` de l'année ;
+Le contenu est dans `index.html` (objet `PARCOURS`) et, pour les pages à imprimer, dans `content.js`. Pour un nouveau chapitre, ajouter un objet dans `chapitres` de l'année ;
 pour une nouvelle année, ajouter un objet dans `annees`.
