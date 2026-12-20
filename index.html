@@ -59,6 +59,8 @@ h3{color:var(--blanc)}
 .entree{animation:entree .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*50ms)}
 @keyframes entree{from{opacity:0;transform:translateY(16px)}}
 .carte{background:linear-gradient(180deg,rgb(var(--enc) / 0.031),rgb(var(--enc) / 0.012));border:1px solid rgb(var(--enc) / 0.071);border-radius:var(--rayon)}
+.tuile[onclick],.mode-c{transition:transform .3s var(--ressort)}
+.tuile[onclick]:active,.mode-c:active{transform:scale(.97);transition-duration:.06s}
 
 /* Boutons */
 .btn,.exo button{background:var(--surface2);color:var(--blanc);border:1px solid rgb(var(--enc) / 0.102);border-radius:12px;padding:.6rem 1.05rem;cursor:pointer;font-size:.95rem;font-weight:700;margin:.3rem .3rem 0 0;transition:transform .08s,background .15s,border-color .15s,box-shadow .2s;text-decoration:none;display:inline-block}
@@ -134,6 +136,8 @@ h3{color:var(--blanc)}
 .noeud>span{display:inline-block;transform:rotate(-45deg)}
 .noeud:hover{transform:rotate(45deg) scale(1.06);box-shadow:0 0 0 4px rgb(var(--enc) / 0.063)}
 .noeud:active{transform:rotate(45deg) scale(.95)}
+.noeud.s-allume{animation:s-allume .5s var(--ressort)}
+@keyframes s-allume{0%,100%{filter:brightness(1)}40%{filter:brightness(1.7) drop-shadow(0 0 16px #fcbf49)}}
 .arc{position:absolute;inset:-9px;width:calc(100% + 18px);height:calc(100% + 18px);pointer-events:none}
 .arc rect{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round}
 .fini .noeud{background:linear-gradient(135deg,#22c55e,#15803d);border-color:transparent;box-shadow:0 8px 24px -8px #22c55e}
@@ -194,7 +198,9 @@ canvas{background:#fff;border:1px solid rgb(var(--enc) / 0.102);border-radius:14
 .exo:focus-within{border-color:rgb(var(--enc) / 0.149)}
 .exo.cible{border-color:var(--jaune);box-shadow:0 0 0 4px var(--jaune-clair)}
 .exo.juste{border-color:#22c55e88;box-shadow:0 0 0 1px #22c55e55,0 0 40px -12px #22c55e;animation:juste .5s var(--ressort)}
+.exo.juste.parfait{border-color:#fcbf4999;box-shadow:0 0 0 1px #fcbf4966,0 0 50px -10px #fcbf49;animation:juste .5s var(--ressort),halo-parfait 1.6s ease-out 1}
 @keyframes juste{40%{transform:scale(1.012)}}
+@keyframes halo-parfait{0%{box-shadow:0 0 0 1px #fcbf4966,0 0 20px -6px #fcbf49}30%{box-shadow:0 0 0 1px #fcbf49cc,0 0 70px -6px #fcbf49}100%{box-shadow:0 0 0 1px #fcbf4966,0 0 50px -10px #fcbf49}}
 .secoue{animation:secoue .35s}
 @keyframes secoue{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .q{font-size:.8rem;color:var(--gris);font-weight:600}
@@ -561,6 +567,7 @@ canvas{background:#0b1124;border-color:rgb(var(--enc) / 0.078)}
 .serie-t .gros{display:flex;align-items:baseline;gap:.5rem}
 .serie-t .gros .ic{width:2rem;height:2rem;align-self:center;filter:grayscale(1) opacity(.5)}
 .serie-t.on .gros .ic{filter:drop-shadow(0 0 10px #ff7a2f);animation:flotte2 2.4s ease-in-out infinite}
+.serie-t .gros .ic-feu{transform:scale(var(--flamme,1));transform-origin:left center;transition:transform .5s var(--ressort)}
 .serie-t.danger{border-color:#fb718588;box-shadow:0 0 28px -12px #fb7185}
 .texte-risque{color:#fb7185}
 .objectif-perso{margin:.35rem 0 .1rem;font-size:.85rem;font-weight:700;color:var(--jaune)}
@@ -872,6 +879,7 @@ body.clair .palier span{color:#0f172a;text-shadow:0 0 24px var(--jaune)}
 @keyframes tourne2{to{transform:rotate(360deg)}}
 /* Bonne réponse : contour qui fait le tour */
 .exo.juste{border-color:transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--ang,0deg),#22c55e,#86efac,#22c55e00 40%,#22c55e) border-box!important;animation:tour 1s ease-out forwards,juste-pop .4s cubic-bezier(.34,1.56,.64,1)}
+.exo.juste.parfait{background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--ang,0deg),#fcbf49,#fde68a,#fcbf4900 40%,#fcbf49) border-box!important}
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes tour{to{--ang:360deg}}@keyframes juste-pop{40%{transform:scale(1.015)}}
 /* Champ : anneau néon au focus */
@@ -1488,7 +1496,7 @@ let eleve = (() => { try { return localStorage.getItem("fm-eleve") || ""; } catc
 const cle = () => "fm2-" + eleve.toLowerCase();
 const DEFAUT = () => ({ xp: 0, gemmes: 0, reussis: {}, serie: 0, meilleureSerie: 0, dernier: null, gels: 2, gelSemaine: lundi(), vacances: false,
   badges: [], record5: 0, temps5: 0, comboMax: 0, sansFaute: 0, codes: 0, xpJour: {}, labos: [], coffres: [],
-  cadre: "ardoise", accent: "#fcbf49", achats: ["ardoise", "#fcbf49"], objectif: 30, objOk: null, son: !matchMedia("(pointer:fine)").matches, titre: "", victoire: "classique", aura: "", justes: 0, tentatives: 0, temps: 0, revoir: [], clair: false, objectifPerso: "" });
+  cadre: "ardoise", accent: "#fcbf49", achats: ["ardoise", "#fcbf49"], objectif: 30, objOk: null, son: !matchMedia("(pointer:fine)").matches, titre: "", victoire: "classique", aura: "", justes: 0, tentatives: 0, temps: 0, revoir: [], clair: false, objectifPerso: "", cascadePending: "" });
 let P = null;
 const sauver = () => LS.set(cle(), P);
 function charger() {
@@ -1783,7 +1791,7 @@ function rendre() {
   $("#fil").innerHTML = V ? `<a onclick="son('clic');page('parcours')">${icone("retour")} Parcours</a>` : "";
   const m = $("main");
   if (V) rendreVignette(A, Ch, V);
-  else if (etat.page === "parcours") m.innerHTML = pageParcours();
+  else if (etat.page === "parcours") { m.innerHTML = pageParcours(); cascadeSiPret(); }
   else if (etat.page === "profil") m.innerHTML = pageProfil();
   else if (etat.page === "jouer") m.innerHTML = pageJouer();
   else m.innerHTML = pageAccueil();
@@ -1837,7 +1845,7 @@ function pageAccueil() {
   </div>
   <div class="carte tuile serie-t entree spot ${serieOk ? "on" : ""} ${!serieOk && !P.vacances && P.serie > 0 && P.gels === 0 ? "danger" : ""}" style="--i:1">
     <div class="t-tete"><span>Série</span><small>${I.gel} ${P.gels} gel${P.gels > 1 ? "s" : ""}</small></div>
-    <div class="gros">${I.feu}<b>${P.serie}</b><span>jour${P.serie > 1 ? "s" : ""}</span></div>
+    <div class="gros" style="--flamme:${Math.min(1 + P.serie / 25, 1.5)}">${I.feu}<b>${P.serie}</b><span>jour${P.serie > 1 ? "s" : ""}</span></div>
     ${semaineJours()}
     <div class="t-pied">${P.vacances ? "Série en pause (vacances)" : serieOk ? "Validée aujourd'hui" :
       (P.serie > 0 && P.gels === 0) ? `<b class="texte-risque">⚠️ Ta série de ${P.serie} jours s'arrête ce soir</b>` : "Un exercice suffit pour la garder"}</div>
@@ -1879,6 +1887,13 @@ function chemin(A, Ch) {
         <svg class="arc" viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="26" pathLength="100" stroke-dasharray="${p} 100"/></svg></button>
       <div class="et">${I.etoile.repeat(e)}<span>${I.etoile.repeat(3 - e)}</span></div>
       <div class="nom">${v.titre.replace(/^\d+\.\s*/, "")}</div><div class="meta">${v.semaine}</div>${venir ? `<div class="teaser-tag">🔒 À découvrir</div>` : ""}</div>`; }).join("")}</div>`;
+}
+function cascadeSiPret() {
+  if (!P.cascadePending) return;
+  P.cascadePending = ""; sauver();
+  const noeuds = [...document.querySelectorAll(".etape.fini .noeud")];
+  noeuds.forEach((n, i) => setTimeout(() => { n.classList.add("s-allume"); son("clic"); }, i * 110));
+  setTimeout(() => confettis(innerWidth / 2, innerHeight / 3, 70), noeuds.length * 110 + 200);
 }
 
 /* ── Étape (vignette) ── */
@@ -2087,12 +2102,13 @@ function carteExo(A, Ch, V, gen, i) {
       ret.textContent = ""; essais++; P.tentatives++; sess.tent = (sess.tent || 0) + 1; points();
       if (verifier(ex, v)) {
         fini = true; bonneReponse(ex, essais); if (essais === 1) aRevoir(V.id, i, false);
-        const avant = pourcent(V); marquerReussi(V.id, i); d.classList.add("juste");
+        const avant = pourcent(V); marquerReussi(V.id, i); d.classList.add("juste"); if (essais === 1) d.classList.add("parfait");
         const btn = d.querySelector(".ok"); confettis(...centre(btn), 12 + Math.min(sess.combo, 10) * 4, .75);
         gagner(d.paye ? 5 : essais === 1 ? 15 : 8, btn); d.paye = false; majCombo(true); majCompteur(V); montrerExoPoints(i);
         feuille("ok", `${BRAVO[R(0, BRAVO.length - 1)].replace(/<svg[\s\S]*?<\/svg>\s*/, "")}${essais === 1 ? " Du premier coup." : ""}`, ex.corr,
           [["↻ Similaire", "secondaire", similaire], [dernier() ? "Terminer" : "Suivant", "jaune", suivant]]);
-        if (avant < 100 && pourcent(V) === 100) setTimeout(() => coffre(V), 1200);
+        if (avant < 100 && pourcent(V) === 100) { setTimeout(() => coffre(V), 1200);
+          if (Ch.vignettes.every(vv => pourcent(vv) === 100)) { P.cascadePending = Ch.id; sauver(); } }
         fin();
       } else if (essais < ESSAIS_MAX) {
         son("faux"); secouer(d); casserCombo(); aRevoir(V.id, i, true); d.majIndice();
