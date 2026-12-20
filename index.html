@@ -128,7 +128,7 @@ h3{color:var(--blanc)}
 
 
 /* Chemin */
-.chemin{display:flex;flex-direction:column;align-items:center;gap:1.3rem;padding:2.2rem 0 1rem;position:relative}
+.chemin{display:flex;flex-direction:column;align-items:center;gap:.85rem;padding:2.2rem 0 1rem;position:relative}
 .etape{position:relative;left:var(--x);text-align:center;width:200px}
 .noeud{position:relative;width:74px;height:74px;border-radius:22px;border:1px solid rgb(var(--enc) / 0.122);background:var(--surface2);color:var(--blanc);font-size:1.5rem;font-weight:900;cursor:pointer;transition:transform .15s,box-shadow .2s;transform:rotate(45deg)}
 .noeud>span{display:inline-block;transform:rotate(-45deg)}
@@ -143,7 +143,7 @@ h3{color:var(--blanc)}
 .bulle::after{content:"";position:absolute;bottom:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#fff}
 @keyframes flotte{50%{transform:translate(-50%,-4px)}}
 @keyframes flotte2{50%{transform:translateY(-6px)}}
-.et{color:var(--jaune);letter-spacing:2px;font-size:.95rem;margin-top:.75rem;text-shadow:0 0 10px #fcbf4966}
+.et{color:var(--jaune);letter-spacing:2px;font-size:.95rem;margin-top:.45rem;text-shadow:0 0 10px #fcbf4966}
 .et span{color:rgb(var(--enc) / 0.122);text-shadow:none}
 .nom{font-weight:800;color:var(--blanc);font-size:.92rem;line-height:1.25}
 .etape .meta{font-size:.74rem;color:var(--gris)}
@@ -253,6 +253,7 @@ textarea{width:100%;font-family:"JetBrains Mono",Consolas,monospace;font-size:.9
 @keyframes secoueCoffre{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
 .teaser{background:rgb(var(--enc) / 0.031);border:1px dashed #fcbf4966;border-radius:14px;padding:.75rem;margin:.9rem 0}
 #toasts{position:fixed;top:calc(var(--haut) + 12px);left:50%;transform:translateX(-50%);z-index:950;display:grid;gap:.4rem;pointer-events:none;width:max-content;max-width:92vw}
+body.ecran-fixe #toasts{top:calc(var(--haut) + 82px)}
 .toast{background:#1b2547f2;backdrop-filter:blur(10px);border:1px solid rgb(var(--enc) / 0.122);color:var(--blanc);padding:.6rem 1.1rem;border-radius:14px;box-shadow:0 12px 30px #0008;animation:toastIn .4s var(--ressort);transition:opacity .4s,transform .4s;text-align:center;font-weight:600;font-size:.92rem}
 .toast.feu{border-color:#fb923c88;box-shadow:0 0 30px -6px #fb923c}
 .toast.or{background:var(--jaune);color:#111}
@@ -606,6 +607,7 @@ canvas{background:#0b1124;border-color:rgb(var(--enc) / 0.078)}
 
 @media (min-width:1000px){
   :root{--side:248px}
+  body:not(.connecte){--side:0px}
   body{background:var(--bg)}
   header{margin-left:var(--side);padding:.7rem 2rem;background:#090d1a99}
   header h1{display:none}
