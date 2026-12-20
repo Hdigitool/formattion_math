@@ -147,6 +147,8 @@ h3{color:var(--blanc)}
 .et span{color:rgb(var(--enc) / 0.122);text-shadow:none}
 .nom{font-weight:800;color:var(--blanc);font-size:.92rem;line-height:1.25}
 .etape .meta{font-size:.74rem;color:var(--gris)}
+.etape.a-venir .noeud,.etape.a-venir .nom,.etape.a-venir .meta{opacity:.5}
+.teaser-tag{font-size:.68rem;color:var(--gris);margin-top:.2rem;letter-spacing:.02em}
 
 /* Étape */
 .tete-vig{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
@@ -387,6 +389,11 @@ header{justify-content:space-between}
 main>.onglets{display:flex}
 .grille-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;max-width:640px;margin:0 auto}
 .grille-stats .large2{grid-column:1/-1}
+.maitrise-liste{display:flex;flex-direction:column;gap:.5rem;margin-top:.6rem}
+.maitrise-ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;align-items:center;gap:.6rem;font-size:.82rem}
+.maitrise-ch span{color:var(--gris);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.maitrise-ch .barre{margin:0}
+.maitrise-ch b{color:var(--jaune);font-size:.8rem;min-width:2.4em;text-align:right}
 .badges{max-width:640px;margin:0 auto}
 .badge{display:flex;flex-direction:column;align-items:center;padding:.8rem .4rem}
 .sous-titre{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gris);text-align:center;margin:1.2rem 0 .5rem}
@@ -396,6 +403,7 @@ main>.onglets{display:flex}
 .reglages-liste label:last-child{border:none}
 .reglages-liste .btn{margin:0 0 0 .3rem;padding:.4rem .8rem;font-size:.85rem}
 .reglages-liste select{padding:.4rem .6rem;border-radius:10px;background:var(--surface2);color:var(--blanc);border:1px solid rgb(var(--enc) / 0.141)}
+.champ-obj-perso{padding:.4rem .6rem;border-radius:10px;background:var(--surface2);color:var(--blanc);border:1px solid rgb(var(--enc) / 0.141);max-width:170px;text-align:right;font-size:.88rem}
 .interrupteur{width:48px;height:28px;border-radius:999px;border:none;background:rgb(var(--enc) / 0.122);position:relative;cursor:pointer;transition:background .2s;flex:none}
 .interrupteur i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s var(--ressort)}
 .interrupteur.on{background:var(--ok)}
@@ -553,6 +561,9 @@ canvas{background:#0b1124;border-color:rgb(var(--enc) / 0.078)}
 .serie-t .gros{display:flex;align-items:baseline;gap:.5rem}
 .serie-t .gros .ic{width:2rem;height:2rem;align-self:center;filter:grayscale(1) opacity(.5)}
 .serie-t.on .gros .ic{filter:drop-shadow(0 0 10px #ff7a2f);animation:flotte2 2.4s ease-in-out infinite}
+.serie-t.danger{border-color:#fb718588;box-shadow:0 0 28px -12px #fb7185}
+.texte-risque{color:#fb7185}
+.objectif-perso{margin:.35rem 0 .1rem;font-size:.85rem;font-weight:700;color:var(--jaune)}
 .serie-t .gros b{font-size:2.6rem;font-weight:900;line-height:1;color:var(--blanc)}
 .serie-t .gros span{color:var(--gris);font-weight:700}
 .semaine{display:flex;gap:.35rem}
@@ -837,6 +848,7 @@ body.combo-10 main::before{box-shadow:inset 0 0 160px -10px #ff2ea6;animation:bo
 .badge .secret{line-height:1}.badge .secret::first-letter{display:inline-block}
 .tete-profil{position:relative}.carte-btn{margin-left:auto;align-self:center}
 .progres-reel{display:flex;gap:.4rem;align-items:center;justify-content:center;color:#86efac;font-weight:700;font-size:.92rem}.progres-reel .ic{width:1.1rem;height:1.1rem}
+.moment-fort{background:linear-gradient(135deg,#fcbf4922,#fcbf4908);border:1px solid #fcbf4955;border-radius:14px;padding:.6rem .9rem;margin:.7rem 0;font-weight:700;color:var(--jaune);text-align:center;font-size:.9rem}
 .defi-t.nouveau{border-color:color-mix(in srgb,#38d9ff 40%,transparent)!important;box-shadow:0 0 40px -22px #38d9ff}
 body.clair .boss-hud,body.clair .porte-boss{color:#fff}
 body.clair .palier span{color:#0f172a;text-shadow:0 0 24px var(--jaune)}
@@ -1476,7 +1488,7 @@ let eleve = (() => { try { return localStorage.getItem("fm-eleve") || ""; } catc
 const cle = () => "fm2-" + eleve.toLowerCase();
 const DEFAUT = () => ({ xp: 0, gemmes: 0, reussis: {}, serie: 0, meilleureSerie: 0, dernier: null, gels: 2, gelSemaine: lundi(), vacances: false,
   badges: [], record5: 0, temps5: 0, comboMax: 0, sansFaute: 0, codes: 0, xpJour: {}, labos: [], coffres: [],
-  cadre: "ardoise", accent: "#fcbf49", achats: ["ardoise", "#fcbf49"], objectif: 30, objOk: null, son: !matchMedia("(pointer:fine)").matches, titre: "", victoire: "classique", aura: "", justes: 0, tentatives: 0, temps: 0, revoir: [], clair: false });
+  cadre: "ardoise", accent: "#fcbf49", achats: ["ardoise", "#fcbf49"], objectif: 30, objOk: null, son: !matchMedia("(pointer:fine)").matches, titre: "", victoire: "classique", aura: "", justes: 0, tentatives: 0, temps: 0, revoir: [], clair: false, objectifPerso: "" });
 let P = null;
 const sauver = () => LS.set(cle(), P);
 function charger() {
@@ -1518,6 +1530,12 @@ function chaleur(sem = 16) { const auj = new Date(), deb = versDate(lundi()); de
       h += `<i class="l${l}" title="${x.toLocaleDateString("fr-BE")} · ${v} XP"></i>`; }
     h += "</div>"; }
   return `<div class="chaleur">${h}</div>`; }
+function maitriseChap() {
+  return PARCOURS.annees.flatMap(a => a.chapitres).map(c => {
+    const pct = Math.round(c.vignettes.reduce((s, v) => s + pourcent(v), 0) / c.vignettes.length);
+    return `<div class="maitrise-ch"><span>${(c.titre.split(":")[1] || c.titre).trim()}</span><div class="barre"><i data-w="${pct}"></i></div><b>${pct}%</b></div>`;
+  }).join("");
+}
 const minutes = s => s < 3600 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1).replace(".", ",") + " h";
 function xpSemaine(dec = 0) { const l = versDate(lundi()); l.setDate(l.getDate() - 7 * dec); let s = 0;
   for (let i = 0; i < 7; i++) { const d = new Date(l); d.setDate(l.getDate() + i); s += P.xpJour[jour(d)] || 0; } return s; }
@@ -1810,17 +1828,19 @@ function pageAccueil() {
       <div class="salut">Salut ${esc(eleve)}${P.titre ? ` · <span class="titre-pill">${nomTitre()}</span>` : ""}</div>
       <div class="rang-nom">${r.nom}</div>
       <div class="gris">Niveau ${nv.n} · ${P.xp} XP au total</div>
+      ${P.objectifPerso ? `<div class="objectif-perso">🎯 ${esc(P.objectifPerso)}</div>` : ""}
       <div class="progres-rang"><div class="barre"><i data-w="${pr.p}"></i></div>
         <div class="lig">${pr.suivant ? `<span><b>${pr.reste} XP</b> avant <b style="color:var(--rc)">${pr.suivant}</b></span>` : "<span>Rang maximum</span>"}</div></div>
       <button class="btn-geant" onclick="continuer()">${n ? "Continuer" : "Lancer un défi"} <span class="kbd">Entrée</span></button>
       ${n ? `<div class="prochaine">${I.drapeau} <span>${n.v.titre.replace(/^\d+\.\s*/, "")}</span><small>· exercice ${n.i + 1}/${n.v.exercices.length}</small></div>` : ""}
     </div>
   </div>
-  <div class="carte tuile serie-t entree spot ${serieOk ? "on" : ""}" style="--i:1">
+  <div class="carte tuile serie-t entree spot ${serieOk ? "on" : ""} ${!serieOk && !P.vacances && P.serie > 0 && P.gels === 0 ? "danger" : ""}" style="--i:1">
     <div class="t-tete"><span>Série</span><small>${I.gel} ${P.gels} gel${P.gels > 1 ? "s" : ""}</small></div>
     <div class="gros">${I.feu}<b>${P.serie}</b><span>jour${P.serie > 1 ? "s" : ""}</span></div>
     ${semaineJours()}
-    <div class="t-pied">${P.vacances ? "Série en pause (vacances)" : serieOk ? "Validée aujourd'hui" : "Un exercice suffit pour la garder"}</div>
+    <div class="t-pied">${P.vacances ? "Série en pause (vacances)" : serieOk ? "Validée aujourd'hui" :
+      (P.serie > 0 && P.gels === 0) ? `<b class="texte-risque">⚠️ Ta série de ${P.serie} jours s'arrête ce soir</b>` : "Un exercice suffit pour la garder"}</div>
   </div>
   <div class="carte tuile obj-t entree spot" style="--i:2">
     <div class="t-tete"><span>Objectif du jour</span><small>${P.objectif} XP</small></div>
@@ -1850,13 +1870,15 @@ function pageParcours() {
 }
 function chemin(A, Ch) {
   const n = prochain(), X = [0, 70, 100, 70, 0, -70, -100, -70];
+  const iCourant = n ? Ch.vignettes.findIndex(v => v.id === n.v.id) : -1;
   return `<div class="chemin">${Ch.vignettes.map((v, k) => { const p = pourcent(v), e = etoiles(p), ici = n && n.v.id === v.id;
-    return `<div class="etape entree ${p === 100 ? "fini" : ""} ${ici ? "actuelle" : ""}" style="--x:${X[k % 8]}px;--i:${k}">
+    const venir = iCourant >= 0 && k > iCourant + 1 && p === 0;
+    return `<div class="etape entree ${p === 100 ? "fini" : ""} ${ici ? "actuelle" : ""} ${venir ? "a-venir" : ""}" style="--x:${X[k % 8]}px;--i:${k}">
       ${ici ? `<div class="bulle">EN COURS</div>` : ""}
       <button class="noeud" onclick="son('clic');aller('${A.id}','${Ch.id}','${v.id}')" aria-label="${v.titre}"><span>${p === 100 ? "" + I.ok + "" : k + 1}</span>
         <svg class="arc" viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="26" pathLength="100" stroke-dasharray="${p} 100"/></svg></button>
       <div class="et">${I.etoile.repeat(e)}<span>${I.etoile.repeat(3 - e)}</span></div>
-      <div class="nom">${v.titre.replace(/^\d+\.\s*/, "")}</div><div class="meta">${v.semaine}</div></div>`; }).join("")}</div>`;
+      <div class="nom">${v.titre.replace(/^\d+\.\s*/, "")}</div><div class="meta">${v.semaine}</div>${venir ? `<div class="teaser-tag">🔒 À découvrir</div>` : ""}</div>`; }).join("")}</div>`;
 }
 
 /* ── Étape (vignette) ── */
@@ -1878,7 +1900,12 @@ function rendreVignette(A, Ch, V) {
   $("main").innerHTML = h;
   if (o === "theorie") brancherCartes();
   if (o === "labo") { monterLabo(V.labo); if (!P.labos.includes(V.id)) { P.labos.push(V.id); sauver(); setTimeout(verifierBadges, 600); } }
-  if (o === "exos") { majCombo(); V.exercices.forEach((g, i) => $("#exos").appendChild(carteExo(A, Ch, V, g, i))); montrerExo(Math.min(etat.exo, V.exercices.length - 1)); }
+  if (o === "exos") {
+    majCombo(); V.exercices.forEach((g, i) => $("#exos").appendChild(carteExo(A, Ch, V, g, i)));
+    let depart = Math.min(etat.exo, V.exercices.length - 1);
+    if (!r && etat.exo === 0) { const iFacile = V.exercices.findIndex(g => g().niv === "A"); if (iFacile > 0) depart = iFacile; }
+    montrerExo(depart);
+  }
 }
 
 function cartesTheorie(html) {
@@ -2019,7 +2046,10 @@ function palier(n) { const t = { 3: "XP ×2", 6: "EN FEU", 10: "OVERDRIVE", 15: 
   vib([15, 30, 15]); if (n >= 10) confettis(innerWidth / 2, innerHeight / 2, 90, 1.3); setTimeout(() => e.remove(), 1300); }
 function casserCombo() { document.body.classList.remove("combo-3", "combo-6", "combo-10"); vib([30, 40, 30]); if (sess.combo >= 3) toast(`Combo de ${sess.combo} terminé. On repart !`); sess.combo = 0; majCombo(); }
 function bonneReponse(ex, essais) {
-  son("bon"); vib(12); P.justes++; sess.bonnes++; sess.combo++; sess.comboMax = Math.max(sess.comboMax, sess.combo); P.comboMax = Math.max(P.comboMax, sess.combo);
+  son("bon"); vib(12); P.justes++; sess.bonnes++; sess.combo++; sess.comboMax = Math.max(sess.comboMax, sess.combo);
+  const record = P.comboMax; P.comboMax = Math.max(P.comboMax, sess.combo);
+  if (record >= 3 && sess.combo > record) setTimeout(() => toast(`${I.trophee} Nouveau record de combo : ${sess.combo} !`), 450);
+  else if (record >= 3 && sess.combo === record) setTimeout(() => toast(`Tu égales ton record de combo (${record}) !`), 450);
   if (essais === 1) P.sansFaute++; if (ex.type === "code") P.codes++;
 }
 const BRAVO = ["" + I.ok + " Correct !", "" + I.ok + " Bravo !", "" + I.ok + " Exact !", "" + I.ok + " Parfait !", "" + I.ok + " Bien vu !"];
@@ -2234,7 +2264,14 @@ function finDefi() {
     extra = `<p class="gris">${note >= 16 ? "Tu es prêt." : note >= 12 ? "Bien, revois encore un point ou deux." : "Il reste du travail : cible ces notions."}</p>${uniq.length ? `<div class="a-revoir-liste">${uniq.map(x => `<span>${x}</span>`).join("")}</div>` : ""}`; fete = note >= 16;
   } else if (defi.mode === "boss") {
     const gagne = defi.pv <= 0; titre = gagne ? `<span class="victoire-txt">VICTOIRE</span>` : `<span class="defaite-txt">K.O.</span>`; info = `${defi.pvMax - defi.pv}/${defi.pvMax} coups portés`;
-    if (gagne) { P.boss = P.boss || {}; const premier = !P.boss[defi.chap]; P.boss[defi.chap] = true; if (premier) { P.gemmes += 60; extra = `<div class="record pop">${I.couronne} Boss vaincu · +60 ${I.gem}</div>`; } else extra = `<p class="gris">Boss déjà vaincu, bien joué quand même.</p>`; }
+    if (gagne) {
+      P.boss = P.boss || {}; const premier = !P.boss[defi.chap]; P.boss[defi.chap] = true;
+      const Chb = PARCOURS.annees.flatMap(a => a.chapitres).find(c => c.id === defi.chap), titreCh = Chb ? (Chb.titre.split(":")[1] || Chb.titre).trim() : "";
+      const gainGem = premier ? 60 : 0;
+      if (premier) P.gemmes += 60;
+      extra = `${premier ? `<div class="record pop">${I.couronne} Boss vaincu · +60 ${I.gem}</div>` : `<p class="gris">Boss déjà vaincu, bien joué quand même.</p>`}
+        <button class="btn" onclick="carteBoss('${titreCh.replace(/'/g, "\\'")}',${gainGem})">${I.etincelle} Image à partager</button>`;
+    }
     else extra = `<p class="gris">Il lui restait ${defi.pv} PV. Revois les étapes et retente.</p>`; fete = gagne;
   }
   sauver();
@@ -2279,9 +2316,17 @@ function pageJouer() {
 }
 
 /* ── Fin de session ── */
+function meilleurMoment() {
+  if (sess.badges.length) { const b = BADGES.find(x => x[0] === sess.badges[sess.badges.length - 1]); return `Nouveau badge : ${b ? b[2] : "débloqué"}`; }
+  if (sess.comboMax >= 6) return `Combo de ${sess.comboMax} d'affilée, impressionnant.`;
+  if (sess.comboMax >= 3) return `Un combo de ${sess.comboMax} bonnes réponses.`;
+  if (sess.bonnes >= 3) return `${sess.bonnes} bonnes réponses aujourd'hui.`;
+  return null;
+}
 function finSession() {
-  son("clic"); const n = prochain(), j = jour();
+  son("clic"); const n = prochain(), j = jour(), moment = meilleurMoment();
   modale(`<div class="petit">FIN DE SESSION</div>${mono("xl")}<h2>Session terminée</h2><p class="gris">${embleme(niveauDe(P.xp).n, 22)} ${rang(niveauDe(P.xp).n).nom} · ${progresRang(P.xp).suivant ? progresRang(P.xp).reste + " XP avant " + progresRang(P.xp).suivant : "rang max"}</p>
+    ${moment ? `<div class="moment-fort pop">${I.trophee} Ton meilleur moment : ${moment}</div>` : ""}
     ${sess.bonnes ? `<p class="progres-reel">${I.fusee} ${(() => { const pr = P.tentatives ? Math.round(P.justes / P.tentatives * 100) : 0, ps = Math.round(sess.bonnes / Math.max(1, sess.tent || sess.bonnes) * 100);
       return ps > pr ? `Précision du jour : <b>${ps} %</b>, au-dessus de ta moyenne (${pr} %).` : `${sess.bonnes} bonnes réponses de plus dans la poche.`; })()}</p>` : ""}
     <div class="resume compteurs"><div><b data-n="${sess.xp}" data-p="+">+0</b><span>XP</span></div><div><b>${sess.bonnes}</b><span>bonne${sess.bonnes > 1 ? "s" : ""} réponse${sess.bonnes > 1 ? "s" : ""}</span></div>
@@ -2310,6 +2355,18 @@ async function carteJoueur() {
   st.forEach(([k, v], j) => { const x = 560 + j * 150; c.fillStyle = "#fff"; c.font = "800 40px Inter,Segoe UI,sans-serif"; c.fillText(String(v), x, 450); c.fillStyle = "#8a94ad"; c.font = "600 20px Inter,Segoe UI,sans-serif"; c.fillText(k, x, 480); });
   c.fillStyle = P.accent; c.fillRect(560, 520, 80, 5);
   const a = document.createElement("a"); a.download = `carte-${eleve}.png`; a.href = cv.toDataURL("image/png"); a.click(); toast(`${I.ok} Carte téléchargée`);
+}
+async function carteBoss(titreCh, gain) {
+  son("clic"); const nv = niveauDe(P.xp), r = rang(nv.n), W = 1200, H = 630, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
+  const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#1a0d0d"); g.addColorStop(1, "#2a1210"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const h = c.createRadialGradient(W / 2, 200, 10, W / 2, 200, 520); h.addColorStop(0, "#ff7a2f55"); h.addColorStop(1, "transparent"); c.fillStyle = h; c.fillRect(0, 0, W, H);
+  c.textAlign = "center";
+  c.fillStyle = "#ff7a2f"; c.font = "900 44px Inter,Segoe UI,sans-serif"; c.shadowColor = "#ff7a2f"; c.shadowBlur = 28; c.fillText("👑 BOSS VAINCU", W / 2, 190); c.shadowBlur = 0;
+  c.fillStyle = "#fff"; c.font = "900 52px Inter,Segoe UI,sans-serif"; c.fillText(titreCh, W / 2, 280);
+  c.fillStyle = "#cfd6e6"; c.font = "700 28px Inter,Segoe UI,sans-serif"; c.fillText(`${eleve} · ${r.nom} · niveau ${nv.n}`, W / 2, 335);
+  if (gain) { c.fillStyle = "#fcbf49"; c.font = "900 38px Inter,Segoe UI,sans-serif"; c.fillText(`+${gain} gemmes`, W / 2, 410); }
+  c.textAlign = "left"; c.fillStyle = "#8a94ad"; c.font = "600 22px Inter,Segoe UI,sans-serif"; c.fillText("FORMATION MATH · 5e", 40, H - 40);
+  const a = document.createElement("a"); a.download = `boss-${eleve}.png`; a.href = cv.toDataURL("image/png"); a.click(); toast(`${I.ok} Image téléchargée`);
 }
 /* ── Musique d'ambiance (générée, sans fichier) ── */
 const musique = { on: false, noeuds: [], t: null };
@@ -2367,6 +2424,7 @@ function pageProfil() {
       <div class="carte stat"><div class="lab">Série</div><div class="val">${I.feu} ${P.serie}</div><div class="det">record ${P.meilleureSerie} · ${I.gel} ${P.gels} gels</div></div>
       <div class="carte stat"><div class="lab">Temps</div><div class="val">${minutes(P.temps)}</div><div class="det">de travail au total</div></div>
       <div class="carte stat"><div class="lab">Défi 5</div><div class="val">${P.record5}/5</div><div class="det">${P.temps5 ? "en " + virg(P.temps5) + " s" : "pas encore joué"}</div></div>
+      <div class="carte stat large2"><div class="lab">Maîtrise par chapitre</div><div class="maitrise-liste">${maitriseChap()}</div></div>
       <div class="carte stat large2"><div class="lab">Activité · ${xpSemaine()} XP cette semaine (${xpSemaine(1)} la précédente)</div>${chaleur()}</div></div>`;
   if (o === "badges") h += `<div class="badges entree">${BADGES.map(b => `<div class="badge ${P.badges.includes(b[0]) ? "" : "verr"}">
       ${b[5] && !P.badges.includes(b[0]) ? `<div class="secret">?</div><div>???</div><small>Exploit secret</small>` : `${medaille(b, 54, P.badges.includes(b[0]))}<div>${b[2]}</div><small>${b[3]}</small>`}</div>`).join("")}</div>`;
@@ -2385,6 +2443,8 @@ function pageProfil() {
   if (o === "reglages") h += `<div class="carte reglages-liste entree">
       <label><span>Objectif du jour</span><select onchange="P.objectif=+this.value;sauver();son('clic');rendre()">${[[30, "Normal · 30 XP"], [60, "Sérieux · 60 XP"], [100, "Intense · 100 XP"]].map(([v, t]) =>
         `<option value="${v}" ${P.objectif === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+      <label><span>Mon objectif perso</span><input type="text" maxlength="40" placeholder="ex : passer Argent" value="${esc(P.objectifPerso || "")}" class="champ-obj-perso"
+        onchange="P.objectifPerso=this.value.trim().slice(0,40);sauver();son('clic');rendre()"></label>
       <label><span>Mode clair</span><button class="interrupteur ${P.clair ? "on" : ""}" onclick="basculerTheme()" aria-label="Mode clair"><i></i></button></label>
       <label><span>Musique d'ambiance</span><button class="interrupteur ${musique.on ? "on" : ""}" onclick="basculerMusique()" aria-label="Musique"><i></i></button></label>
       <label><span>Son et vibrations</span><button class="interrupteur ${P.son ? "on" : ""}" onclick="basculerSon()" aria-label="Son"><i></i></button></label>
